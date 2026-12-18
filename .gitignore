@@ -1,2 +1,7 @@
 *.pyc
 suspicious_domains.log
+venv/
+ct_hits/
+ct_state.json
+ct_catcher.log
+__pycache__/
