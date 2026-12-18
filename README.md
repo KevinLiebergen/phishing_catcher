@@ -65,3 +65,19 @@ GNU GPLv3
 If this tool has been useful for you, feel free to thank me by buying me a coffee.
 
 [![Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoff.ee/x0rz)
+
+## CT-log reader (`catch_phishing_ct.py`)
+
+The public CertStream server (`wss://certstream.calidog.io`) no longer streams certificate events, so
+`catch_phishing.py` receives nothing. `catch_phishing_ct.py` keeps the scoring (`scoring.py`, extracted from
+`catch_phishing.py`, plus `suspicious.yaml`/`external.yaml`) but reads the domains directly from a Certificate
+Transparency log over its RFC 6962 HTTP API (`get-sth` + `get-entries`). It needs no external firehose server and
+is cron-friendly: it saves the log position it reached in a state file and scores the new certificates each run.
+
+```bash
+pip install -r requirements.txt
+python catch_phishing_ct.py --min-score 90 --max-entries 20000
+python catch_phishing_ct.py --log https://ct.cloudflare.com/logs/nimbus2026 --report-only
+```
+
+Domains scoring at or above `--min-score` are written to `ct_hits/score_ge_<n>_<date>.csv`.

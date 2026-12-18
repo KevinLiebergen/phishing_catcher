@@ -5,3 +5,7 @@ tld==0.7.9
 python_Levenshtein==0.12.0
 websocket-client==0.48.0
 PyYAML==5.1
+
+# catch_phishing_ct.py (CT-log reader, no certstream server)
+cryptography
+PyYAML
